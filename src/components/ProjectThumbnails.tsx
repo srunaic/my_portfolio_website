@@ -103,80 +103,44 @@ export const ProjectThumbnail: React.FC<ThumbnailProps> = ({ projectId, classNam
                         ONLINE EDTECH & CBT SYSTEM
                     </div>
                 </div>
-            );
-
+            );        case 'angel-kitty':
         case 'virtual-server':
             return (
                 <div className={`relative w-full h-44 bg-slate-950 overflow-hidden rounded-t-xl flex items-center justify-center ${className}`}>
-                    {/* Server Grid & Nodes Background */}
-                    <div className="absolute inset-0 bg-[radial-gradient(#1e293b_1px,transparent_1px)] [background-size:16px_16px] opacity-40" />
-                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-cyan-500/10" />
+                    {/* Luna Hero Character Image */}
+                    <img 
+                        src={`${import.meta.env.BASE_URL}images/luna.jpg`} 
+                        alt="Angel Kitty Luna" 
+                        className="absolute inset-0 w-full h-full object-cover object-[center_20%] scale-105 group-hover:scale-110 transition-transform duration-500"
+                        onError={(e) => {
+                            e.currentTarget.style.display = 'none';
+                        }}
+                    />
                     
-                    {/* 3D Server Rack Illustration */}
-                    <svg viewBox="0 0 320 160" className="w-full h-full p-2" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <defs>
-                            <linearGradient id="serverRackGrad" x1="0" y1="0" x2="1" y2="1">
-                                <stop offset="0%" stopColor="#0ea5e9" stopOpacity="0.8"/>
-                                <stop offset="100%" stopColor="#6366f1" stopOpacity="0.3"/>
-                            </linearGradient>
-                            <linearGradient id="neonCyan" x1="0" y1="0" x2="1" y2="0">
-                                <stop offset="0%" stopColor="#00f0ff"/>
-                                <stop offset="100%" stopColor="#3b82f6"/>
-                            </linearGradient>
-                        </defs>
-                        
-                        {/* Central Server Chassis */}
-                        <rect x="110" y="25" width="100" height="110" rx="8" fill="#0f172a" stroke="url(#serverRackGrad)" strokeWidth="1.5" />
-                        
-                        {/* Server Blades */}
-                        <rect x="118" y="36" width="84" height="14" rx="3" fill="#1e293b" stroke="#0ea5e9" strokeWidth="0.8" />
-                        <circle cx="126" cy="43" r="2.5" fill="#00f0ff" className="animate-pulse" />
-                        <circle cx="134" cy="43" r="2" fill="#22c55e" />
-                        <line x1="145" y1="43" x2="192" y2="43" stroke="#334155" strokeWidth="2" strokeDasharray="3 3" />
-                        
-                        <rect x="118" y="56" width="84" height="14" rx="3" fill="#1e293b" stroke="#0ea5e9" strokeWidth="0.8" />
-                        <circle cx="126" cy="63" r="2.5" fill="#00f0ff" />
-                        <circle cx="134" cy="63" r="2" fill="#22c55e" className="animate-pulse" />
-                        <line x1="145" y1="63" x2="192" y2="63" stroke="#334155" strokeWidth="2" strokeDasharray="3 3" />
+                    {/* Soft Romantic / Visual Novel Gradient Overlays */}
+                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/50 to-pink-900/20" />
+                    <div className="absolute inset-0 bg-[radial-gradient(#ec4899_1px,transparent_1px)] [background-size:20px_20px] opacity-20 pointer-events-none" />
 
-                        <rect x="118" y="76" width="84" height="14" rx="3" fill="#1e293b" stroke="#6366f1" strokeWidth="0.8" />
-                        <circle cx="126" cy="83" r="2.5" fill="#a855f7" />
-                        <circle cx="134" cy="83" r="2" fill="#00f0ff" />
-                        <line x1="145" y1="83" x2="192" y2="83" stroke="#334155" strokeWidth="2" strokeDasharray="3 3" />
+                    {/* Visual Novel Mini HUD Overlay */}
+                    <svg viewBox="0 0 320 160" className="w-full h-full p-2 relative z-10 pointer-events-none" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        {/* Top Story Badge */}
+                        <rect x="20" y="15" width="115" height="18" rx="9" fill="#0f172a" fillOpacity="0.8" stroke="#ec4899" strokeWidth="0.8" />
+                        <circle cx="30" cy="24" r="3" fill="#f43f5e" className="animate-pulse" />
+                        <text x="78" y="27" fill="#fda4af" fontSize="7.5" textAnchor="middle" fontFamily="sans-serif" fontWeight="bold">ANGEL KITTY · 루나</text>
 
-                        <rect x="118" y="96" width="84" height="14" rx="3" fill="#1e293b" stroke="#6366f1" strokeWidth="0.8" />
-                        <circle cx="126" cy="103" r="2.5" fill="#22c55e" />
-                        <circle cx="134" cy="103" r="2" fill="#00f0ff" className="animate-pulse" />
-                        <line x1="145" y1="103" x2="192" y2="103" stroke="#334155" strokeWidth="2" strokeDasharray="3 3" />
-
-                        <rect x="118" y="116" width="84" height="12" rx="3" fill="#090d16" stroke="#334155" strokeWidth="0.5" />
-                        <text x="140" y="125" fill="#64748b" fontSize="7" fontFamily="monospace">DJANGO-REST</text>
-
-                        {/* Connected Client Nodes */}
-                        <path d="M110 50 L60 50 L60 70" stroke="url(#neonCyan)" strokeWidth="1.2" strokeDasharray="4 2" />
-                        <circle cx="60" cy="75" r="14" fill="#0f172a" stroke="#00f0ff" strokeWidth="1.2" />
-                        <text x="60" y="78" fill="#00f0ff" fontSize="8" textAnchor="middle" fontFamily="monospace">AUTH</text>
-
-                        <path d="M110 90 L60 90 L60 110" stroke="url(#neonCyan)" strokeWidth="1.2" strokeDasharray="4 2" />
-                        <circle cx="60" cy="115" r="14" fill="#0f172a" stroke="#38bdf8" strokeWidth="1.2" />
-                        <text x="60" y="118" fill="#38bdf8" fontSize="7.5" textAnchor="middle" fontFamily="monospace">SYNC</text>
-
-                        <path d="M210 50 L260 50 L260 70" stroke="url(#neonCyan)" strokeWidth="1.2" strokeDasharray="4 2" />
-                        <circle cx="260" cy="75" r="14" fill="#0f172a" stroke="#a855f7" strokeWidth="1.2" />
-                        <text x="260" y="78" fill="#a855f7" fontSize="8" textAnchor="middle" fontFamily="monospace">API</text>
-
-                        <path d="M210 90 L260 90 L260 110" stroke="url(#neonCyan)" strokeWidth="1.2" strokeDasharray="4 2" />
-                        <circle cx="260" cy="115" r="14" fill="#0f172a" stroke="#22c55e" strokeWidth="1.2" />
-                        <text x="260" y="118" fill="#22c55e" fontSize="7.5" textAnchor="middle" fontFamily="monospace">SQL</text>
+                        {/* Dialogue Frame Bottom Right */}
+                        <rect x="145" y="85" width="155" height="42" rx="6" fill="#0f172a" fillOpacity="0.85" stroke="#f472b6" strokeWidth="0.8" />
+                        <text x="155" y="99" fill="#f472b6" fontSize="6.5" fontFamily="sans-serif" fontWeight="bold">💬 시나리오 & 연애 시뮬레이션</text>
+                        <text x="155" y="111" fill="#e2e8f0" fontSize="5.5" fontFamily="sans-serif">"수호수의 계약, 잊지 않았겠지?"</text>
+                        <text x="155" y="120" fill="#94a3b8" fontSize="5" fontFamily="monospace">Unity 3D · Branching Dialog System</text>
                     </svg>
 
                     {/* Category Floating Badge */}
-                    <div className="absolute bottom-3 left-4 px-2.5 py-0.5 rounded-full bg-slate-900/90 border border-cyan-500/30 text-[10px] font-mono text-cyan-400 backdrop-blur-md">
-                        BACKEND & GAME SERVER
+                    <div className="absolute bottom-3 left-4 px-2.5 py-0.5 rounded-full bg-slate-900/90 border border-pink-500/40 text-[10px] font-mono text-pink-300 backdrop-blur-md z-10 shadow-sm">
+                        GAME DEV & GAME DESIGN
                     </div>
                 </div>
             );
-
         case 'luna-ai':
             return (
                 <div className={`relative w-full h-44 bg-slate-950 overflow-hidden rounded-t-xl flex items-center justify-center ${className}`}>

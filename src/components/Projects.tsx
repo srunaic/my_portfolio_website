@@ -44,10 +44,10 @@ const projects: Project[] = [
     {
         id: "virtual-server",
         category: "game-server",
-        title: "Virtual Server Architecture",
-        type: "백엔드 / 게임 서버 (Backend & Game Server)",
-        desc: "Django REST Framework를 이용한 게임 서버 구축 프로젝트. 사용자 인증, 게임 클라이언트 간 데이터 동기화, RESTful API 설계 및 데이터베이스 최적화 구현.",
-        tech: ["Python", "Django", "REST API", "MySQL"],
+        title: "Angel Kitty 미연시 게임",
+        type: "게임 개발 / 게임 기획 (Game Dev & Game Design)",
+        desc: "천사냥이 루나의 이야기와 감성적인 스토리를 담은 유니티(Unity 3D) 기반 미연시(비주얼 노벨) 연애 시뮬레이션 게임. 대사 엔진, 선택지 분기 시스템, 캐릭터 인터랙션 및 멀티 엔딩 시나리오 기획 구현.",
+        tech: ["Unity 3D", "C#", "Visual Novel", "Game Design", "Scenario"],
         link: "https://github.com/srunaic/Virtual-Server---Test?tab=readme-ov-file",
         isRepo: true
     },
