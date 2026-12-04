@@ -1,0 +1,95 @@
+import { motion } from 'framer-motion';
+import { Sparkles, FileText, Image as ImageIcon, Lock, BookOpen, ShieldCheck } from 'lucide-react';
+
+// Luna AGI emphasis — SAFE, public-facing only.
+// No private source, no internal architecture, no marketing strategy,
+// no links to private repositories. Content is document/image-description style.
+const LUNA_DOCS = [
+    {
+        icon: BookOpen,
+        kicker: 'DOCUMENT',
+        title: '공개 개요 (Overview)',
+        body: 'Luna AGI는 비공개로 운영 중인 개인 AI 에이전트 프로젝트입니다. 이 페이지는 공개 가능한 수준의 소개만 담으며, 상세 내부 동작·구현·데이터는 공개하지 않습니다.',
+    },
+    {
+        icon: FileText,
+        kicker: 'DOCUMENT',
+        title: '문서형 설명 (Docs-style)',
+        body: '마케팅 전략이나 개발자 내부 자료 대신, 제품 소개·이용 안내·약관·공개 문서와 같은 문서형 설명으로 대체해 소개합니다.',
+    },
+    {
+        icon: ImageIcon,
+        kicker: 'IMAGE DESCRIPTION',
+        title: '이미지 설명 (Caption)',
+        body: '스크린샷·시안 대신 이미지의 설명 텍스트(대체 텍스트/캡션)로 대체합니다. 비공개 화면이나 내부 UI는 노출하지 않습니다.',
+    },
+    {
+        icon: Lock,
+        kicker: 'PRIVACY',
+        title: '비공개 보호 (Private)',
+        body: '비공개 저장소 링크, API 키, 비밀 정보, 내부 아키텍처, 학습/운영 데이터 등은 어떤 형태로도 공개하지 않습니다.',
+    },
+];
+
+export const Luna = () => {
+    return (
+        <section id="luna" className="py-24 bg-bg-base border-t border-bg-accent/40 relative">
+            <div className="max-w-6xl mx-auto px-4 sm:px-6">
+                {/* Header */}
+                <div className="flex flex-col items-center text-center mb-12">
+                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-accent-light border border-brand-accent/20 text-brand-accent text-xs font-semibold mb-3 tracking-wider font-mono uppercase">
+                        <Sparkles size={14} />
+                        <span>02 · Flagship · Private</span>
+                    </div>
+                    <h2 className="font-sans text-3xl md:text-4xl font-bold text-text-primary tracking-tight mb-3">
+                        Luna AGI
+                    </h2>
+                    <p className="text-text-muted font-sans text-sm md:text-base max-w-2xl leading-relaxed">
+                        비공개 운영 중인 개인 AI 에이전트 프로젝트를 포트폴리오의 중심으로 강조합니다.
+                        이 공개 페이지에서는 <strong className="text-text-primary">마케팅 전략이나 개발 내부 내용을 공개하지 않고</strong>,
+                        문서·이미지 설명 수준으로만 소개합니다.
+                    </p>
+                </div>
+
+                {/* Doc-style cards (Luna "editorial card" style) */}
+                <div className="grid md:grid-cols-2 gap-5">
+                    {LUNA_DOCS.map((doc, idx) => {
+                        const Icon = doc.icon;
+                        return (
+                            <motion.div
+                                key={doc.title}
+                                initial={{ opacity: 0, y: 20 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                viewport={{ once: true, margin: '-80px' }}
+                                transition={{ duration: 0.4, delay: idx * 0.08 }}
+                                className="bg-bg-card border border-bg-accent rounded-xl p-6 shadow-sm hover:shadow-md hover:border-brand-accent/50 transition-all"
+                            >
+                                <div className="flex items-center gap-2 mb-3">
+                                    <span className="p-1.5 bg-bg-base border border-bg-accent rounded-md text-brand-accent">
+                                        <Icon size={15} />
+                                    </span>
+                                    <span className="text-[11px] text-brand-accent font-semibold tracking-wide font-mono uppercase">
+                                        {doc.kicker}
+                                    </span>
+                                </div>
+                                <h3 className="font-sans text-base font-bold text-text-primary mb-2">{doc.title}</h3>
+                                <p className="text-text-muted text-[13px] leading-relaxed">{doc.body}</p>
+                            </motion.div>
+                        );
+                    })}
+                </div>
+
+                {/* Safe note */}
+                <div className="mt-8 flex items-start gap-3 rounded-xl border border-bg-accent bg-bg-card p-5 shadow-sm">
+                    <span className="p-1.5 bg-brand-accent-light border border-brand-accent/20 rounded-md text-brand-accent flex-shrink-0">
+                        <ShieldCheck size={16} />
+                    </span>
+                    <p className="text-text-muted text-[13px] leading-relaxed">
+                        위 내용은 공개 가능한 설명용 문구이며, <strong className="text-text-primary">실제 스크린샷·공개 문서·이미지는 소유자가 승인한 자료로만 교체</strong>됩니다.
+                        비공개 소스 코드, 내부 아키텍처, 마케팅 전략, 운영 데이터는 이 페이지에 포함하지 않습니다.
+                    </p>
+                </div>
+            </div>
+        </section>
+    );
+};

@@ -141,41 +141,6 @@ export const ProjectThumbnail: React.FC<ThumbnailProps> = ({ projectId, classNam
                     </div>
                 </div>
             );
-        case 'luna-ai':
-            return (
-                <div className={`relative w-full h-44 bg-slate-950 overflow-hidden rounded-t-xl flex items-center justify-center ${className}`}>
-                    <div className="absolute inset-0 bg-[radial-gradient(#8b5cf6_1px,transparent_1px)] [background-size:18px_18px] opacity-25" />
-                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-purple-600/15" />
-                    
-                    <svg viewBox="0 0 320 160" className="w-full h-full p-2" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        {/* Neural Core Sphere */}
-                        <circle cx="160" cy="75" r="38" fill="url(#purpleGlow)" stroke="#a855f7" strokeWidth="1.5" strokeDasharray="3 3" />
-                        <circle cx="160" cy="75" r="28" fill="#1e1138" stroke="#00f0ff" strokeWidth="1" />
-                        <circle cx="160" cy="75" r="14" fill="#a855f7" fillOpacity="0.4" />
-                        <circle cx="160" cy="75" r="6" fill="#00f0ff" />
-
-                        {/* Orbiting Neural Rings */}
-                        <ellipse cx="160" cy="75" rx="55" ry="20" stroke="#818cf8" strokeWidth="1" strokeDasharray="4 4" transform="rotate(-25 160 75)" />
-                        <ellipse cx="160" cy="75" rx="55" ry="20" stroke="#00f0ff" strokeWidth="1" strokeDasharray="4 4" transform="rotate(35 160 75)" />
-
-                        {/* Dialogue HUD Wave */}
-                        <path d="M40 75 Q 80 45, 120 75 T 160 75" stroke="#a855f7" strokeWidth="1.5" fill="none" opacity="0.6" />
-                        <path d="M160 75 Q 200 105, 240 75 T 280 75" stroke="#00f0ff" strokeWidth="1.5" fill="none" opacity="0.6" />
-
-                        {/* System Tags */}
-                        <rect x="35" y="30" width="70" height="20" rx="5" fill="#0f172a" stroke="#8b5cf6" strokeWidth="0.8" />
-                        <text x="70" y="43" fill="#c084fc" fontSize="8" textAnchor="middle" fontFamily="monospace">LANGCHAIN</text>
-
-                        <rect x="215" y="100" width="70" height="20" rx="5" fill="#0f172a" stroke="#00f0ff" strokeWidth="0.8" />
-                        <text x="250" y="113" fill="#38bdf8" fontSize="8" textAnchor="middle" fontFamily="monospace">PYQT AGENT</text>
-                    </svg>
-
-                    <div className="absolute bottom-3 left-4 px-2.5 py-0.5 rounded-full bg-slate-900/90 border border-purple-500/30 text-[10px] font-mono text-purple-400 backdrop-blur-md">
-                        AI DESKTOP AGENT
-                    </div>
-                </div>
-            );
-
         case 'ai-dashboard':
             return (
                 <div className={`relative w-full h-44 bg-slate-950 overflow-hidden rounded-t-xl flex items-center justify-center ${className}`}>

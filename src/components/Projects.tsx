@@ -23,24 +23,12 @@ interface CategoryItem {
 
 const CATEGORIES: CategoryItem[] = [
     { id: 'all', label: '전체' },
-    { id: 'egov-nexacro', label: 'eGovFrame & Nexacro' },
     { id: 'game-server', label: '게임 & 서버' },
     { id: 'ai', label: '인공지능 & 자동화' },
-    { id: 'web-iot', label: '웹, IoT & GIS' },
     { id: 'docs', label: '기획 & 문서', hidden: true } // UI 숨김 처리 (추후 복원 및 백업 가능)
 ];
 
 const projects: Project[] = [
-    {
-        id: "korea-history-cbt",
-        category: "web-iot",
-        title: "Korea History CBT & Excel System",
-        type: "온라인 교구재 개발 (EdTech & CBT System)",
-        desc: "국사편찬위원회 기출 빅데이터 기반 77개 불변 출제 공식 엑셀 DB와 1:1 연동되는 무설치 웹 CBT 문제은행 프로그램. 1초 즉각 채점, OMR 번호판, 단축키 지원 및 엑셀 일체형 뷰어를 갖춘 실전 맞춤형 디지털 교구재.",
-        tech: ["JavaScript", "HTML5/CSS3", "Excel DB", "EdTech", "CBT Engine"],
-        link: "https://github.com/srunaic/Korea_History_Exel_CBT_System",
-        isRepo: true
-    },
     {
         id: "virtual-server",
         category: "game-server",
@@ -49,47 +37,6 @@ const projects: Project[] = [
         desc: "천사냥이 루나의 이야기와 감성적인 스토리를 담은 유니티(Unity 3D) 기반 미연시(비주얼 노벨) 연애 시뮬레이션 게임. 대사 엔진, 선택지 분기 시스템, 캐릭터 인터랙션 및 멀티 엔딩 시나리오 기획 구현.",
         tech: ["Unity 3D", "C#", "Visual Novel", "Game Design", "Scenario"],
         link: "https://github.com/srunaic/Virtual-Server---Test?tab=readme-ov-file",
-        isRepo: true
-    },
-    {
-        id: "luna-ai",
-        category: "ai",
-        title: "Luna AI Agent",
-        type: "인공지능 / 데스크톱 애플리케이션 (AI Desktop App)",
-        desc: "LLM 기반 데스크톱 AI 인텔리전트 비서 프로그램. 자연어 분석 기반의 시스템 제어 및 상호작용형 대안 작업 구현.",
-        tech: ["Python", "LangChain", "PyQt", "LLM"],
-        link: "https://github.com/srunaic/Luna-AI-Agent",
-        isRepo: true,
-        hidden: true
-    },
-    {
-        id: "ai-dashboard",
-        category: "web-iot",
-        title: "AI Big Data Dashboard",
-        type: "웹 / 데이터 시각화 대시보드 (Web & Charts)",
-        desc: "AI 및 빅데이터 분석 결과 시각화를 위한 대시보드 웹 애플리케이션. React 바인딩 및 다양한 동적 차트 라이브러리 프로토타입.",
-        tech: ["React", "JavaScript", "Charts.js"],
-        link: "https://github.com/srunaic/my_DashBoard_AI_BigData",
-        isRepo: true
-    },
-    {
-        id: "tech-blog",
-        category: "web-iot",
-        title: "My Tech Blog",
-        type: "웹 / 개인 기술 블로그 (Web Blog)",
-        desc: "기술 지식 공유 및 개발 성과물 기록용 개인 기술 블로그. GitHub Actions를 이용한 CI/CD 정적 호스팅 구축.",
-        tech: ["Web", "GitHub Actions", "Markdown"],
-        link: "https://github.com/srunaic/MyTestBlog",
-        isRepo: true
-    },
-    {
-        id: "integrated-learning-materials",
-        category: "egov-nexacro",
-        title: "Integrated Learning Materials",
-        type: "전자정부 & 넥사크로 시스템 (eGovFrame & Nexacro)",
-        desc: "전자정부표준프레임워크(eGovFramework)와 투비소프트 Nexacro UI 솔루션 기반의 엔터프라이즈 통합 실무 학습 시스템 및 아키텍처 아카이브. 공공/기업용 웹 프레임워크와 UI/UX 컴포넌트 연동 로직 구현.",
-        tech: ["eGovFramework", "Nexacro", "Spring Framework", "Java", "MyBatis"],
-        link: "https://github.com/srunaic/Integrated_learning_materials",
         isRepo: true
     },
     /* 
@@ -131,37 +78,6 @@ const projects: Project[] = [
         hidden: true
     },
     */
-    {
-        id: "sensor-plc",
-        category: "web-iot",
-        title: "Sensor & PLC Raspberry Pi",
-        type: "IoT 하드웨어 연동 (Hardware & IoT)",
-        desc: "라즈베리 파이를 활용한 센서 및 PLC 하드웨어 연동 프로젝트. 실시간 데이터 수집 및 제어 자동화 로직 구현.",
-        tech: ["Raspberry Pi", "PLC", "Python", "Sensors"],
-        link: "https://github.com/srunaic/sensor_plc_rasberrypie-",
-        isRepo: true
-    },
-
-    {
-        id: "ai-hacker-protection",
-        category: "ai",
-        title: "AI Hacker Protection",
-        type: "인공지능 / 시스템 보안 (Security AI)",
-        desc: "신경망 이상 감지 엔진을 활용한 실시간 에이전트 해킹 모니터링 및 방어 탐지 시스템.",
-        tech: ["Python", "TensorFlow", "Security", "AI"],
-        link: "https://github.com/srunaic/AI_Hacker_Protection",
-        isRepo: true
-    },
-    {
-        id: "traffic-gis",
-        category: "web-iot",
-        title: "Traffic GIS Controller",
-        type: "GIS 시스템 / 인프라 제어 (GIS Controls)",
-        desc: "GIS 인프라 공간 데이터 분석을 기반으로 하는 교통 제어 최적화 및 신호 모니터링 컨트롤러.",
-        tech: ["GIS", "C#", ".NET", "System Control"],
-        link: "https://github.com/srunaic/TrafficGIS_Controller",
-        isRepo: true
-    },
     {
         id: "design-ai-support",
         category: "ai",
@@ -252,7 +168,7 @@ export const Projects = () => {
                                 animate={{ opacity: 1, y: 0 }}
                                 exit={{ opacity: 0, scale: 0.95 }}
                                 transition={{ duration: 0.35 }}
-                                className="bg-bg-card/40 border border-bg-accent/70 rounded-2xl overflow-hidden hover:border-brand-accent/60 hover:shadow-[0_0_25px_rgba(0,240,255,0.08)] hover:bg-bg-card/75 transition-all group flex flex-col backdrop-blur-sm"
+                                className="bg-bg-card border border-bg-accent rounded-xl overflow-hidden shadow-sm hover:border-brand-accent/50 hover:shadow-md transition-all group flex flex-col"
                             >
                                 {/* Project Visual Thumbnail Banner */}
                                 <div className="relative overflow-hidden border-b border-bg-accent/50 group-hover:scale-[1.01] transition-transform duration-300">
@@ -263,7 +179,7 @@ export const Projects = () => {
                                         href={project.link} 
                                         target="_blank" 
                                         rel="noopener noreferrer" 
-                                        className="absolute top-3 right-3 p-2 rounded-xl bg-slate-900/80 hover:bg-brand-accent text-text-muted hover:text-white border border-bg-accent/60 transition-all backdrop-blur-md shadow-sm" 
+                                        className="absolute top-3 right-3 p-2 rounded-xl bg-bg-card/90 hover:bg-brand-accent-light text-text-muted hover:text-brand-accent border border-bg-accent transition-all backdrop-blur-md shadow-sm" 
                                         aria-label="View Project Source / Documentation"
                                     >
                                         <ExternalLink size={15} />

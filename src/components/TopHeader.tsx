@@ -1,0 +1,58 @@
+import { Menu, X } from 'lucide-react';
+import type { NavItem } from '../App';
+
+export const TopHeader = ({
+  items,
+  activeSection,
+  scrollProgress,
+  mobileMenuOpen,
+  onToggleMobile,
+}: {
+  items: NavItem[];
+  activeSection: string;
+  scrollProgress: number;
+  mobileMenuOpen: boolean;
+  onToggleMobile: () => void;
+}) => {
+  const current = items.find((i) => i.id === activeSection) ?? items[0];
+
+  return (
+    <header
+      id="top-header"
+      className="sticky top-0 z-30 w-full h-16 bg-bg-card/95 backdrop-blur-md border-b border-bg-accent flex items-center justify-between px-4 sm:px-6 flex-shrink-0"
+    >
+      {/* Scroll progress */}
+      <div
+        className="absolute top-0 left-0 h-[2px] bg-brand-accent transition-all duration-100"
+        style={{ width: `${scrollProgress * 100}%` }}
+      />
+
+      <div className="flex items-center gap-4 min-w-0">
+        {/* Mobile menu button */}
+        <button
+          onClick={onToggleMobile}
+          className="lg:hidden p-2 -ml-2 text-text-muted hover:text-text-primary focus:outline-none rounded-md hover:bg-bg-base"
+          aria-label="Toggle navigation menu"
+        >
+          {mobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
+        </button>
+
+        {/* Breadcrumb */}
+        <div className="flex items-center gap-2 text-[0.88rem] text-text-muted min-w-0">
+          <span className="hidden sm:inline">Luna AGI</span>
+          <span className="hidden sm:inline">/</span>
+          <span className="text-text-primary font-semibold whitespace-nowrap overflow-hidden text-ellipsis">
+            {current.step} {current.label}
+          </span>
+        </div>
+      </div>
+
+      <div className="flex items-center gap-2 flex-shrink-0">
+        <span className="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-bg-base border border-bg-accent text-text-muted text-[0.75rem] font-medium">
+          <span className="w-[7px] h-[7px] rounded-full bg-success" />
+          Portfolio
+        </span>
+      </div>
+    </header>
+  );
+};

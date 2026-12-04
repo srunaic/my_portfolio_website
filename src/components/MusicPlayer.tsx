@@ -165,10 +165,10 @@ export const MusicPlayer: React.FC = () => {
                         animate={{ opacity: 1, y: 0, scale: 1 }}
                         exit={{ opacity: 0, y: 15, scale: 0.95 }}
                         transition={{ duration: 0.2 }}
-                        className="mb-3 w-80 max-w-[calc(100vw-40px)] bg-slate-950/95 backdrop-blur-xl border border-cyan-500/30 rounded-2xl p-4 shadow-2xl shadow-cyan-950/50 text-text-primary"
+                        className="mb-3 w-80 max-w-[calc(100vw-40px)] bg-bg-card backdrop-blur-xl border border-bg-accent rounded-2xl p-4 shadow-lg text-text-primary"
                     >
                         <div className="flex items-center justify-between pb-3 border-b border-bg-accent/60 mb-3">
-                            <div className="flex items-center gap-2 text-cyan-400 text-xs font-mono font-bold">
+                            <div className="flex items-center gap-2 text-brand-accent text-xs font-mono font-bold">
                                 <ListMusic size={15} />
                                 <span>BGM PLAYLIST ({PLAYLIST.length})</span>
                             </div>
@@ -190,8 +190,8 @@ export const MusicPlayer: React.FC = () => {
                                         onClick={() => handleSelectTrack(idx)}
                                         className={`w-full text-left p-2.5 rounded-xl flex items-center justify-between text-xs transition-all cursor-pointer ${
                                             isCurrent
-                                                ? 'bg-cyan-500/15 border border-cyan-500/40 text-cyan-300 font-semibold'
-                                                : 'hover:bg-bg-card/60 text-text-muted hover:text-text-primary'
+                                                ? 'bg-brand-accent-light border border-brand-accent/30 text-brand-accent font-semibold'
+                                                : 'hover:bg-bg-base text-text-muted hover:text-text-primary'
                                         }`}
                                     >
                                         <div className="flex items-center gap-2.5 truncate">
@@ -202,9 +202,9 @@ export const MusicPlayer: React.FC = () => {
                                         </div>
                                         {isCurrent && isPlaying && (
                                             <div className="flex items-end gap-0.5 h-3 ml-2 shrink-0">
-                                                <span className="w-0.5 bg-cyan-400 animate-pulse h-full" />
-                                                <span className="w-0.5 bg-cyan-400 animate-pulse delay-75 h-2" />
-                                                <span className="w-0.5 bg-cyan-400 animate-pulse delay-150 h-3" />
+                                                <span className="w-0.5 bg-brand-accent animate-pulse h-full" />
+                                                <span className="w-0.5 bg-brand-accent animate-pulse delay-75 h-2" />
+                                                <span className="w-0.5 bg-brand-accent animate-pulse delay-150 h-3" />
                                             </div>
                                         )}
                                     </button>
@@ -218,16 +218,16 @@ export const MusicPlayer: React.FC = () => {
             {/* Main Player Widget */}
             <motion.div
                 layout
-                className="bg-slate-950/90 backdrop-blur-xl border border-cyan-500/30 rounded-2xl shadow-2xl shadow-cyan-950/40 overflow-hidden text-text-primary flex flex-col transition-all"
+                className="bg-bg-card backdrop-blur-xl border border-bg-accent rounded-2xl shadow-lg overflow-hidden text-text-primary flex flex-col transition-all"
             >
                 {/* Progress Bar Top */}
                 <div 
                     onClick={handleSeek}
-                    className="w-full h-1 bg-slate-800 cursor-pointer relative group"
+                    className="w-full h-1 bg-bg-accent cursor-pointer relative group"
                     title="재생 바 (클릭하여 이동)"
                 >
                     <div 
-                        className="h-full bg-gradient-to-r from-cyan-400 to-blue-500 transition-all duration-150"
+                        className="h-full bg-brand-accent transition-all duration-150"
                         style={{ width: `${progress}%` }}
                     />
                 </div>
@@ -238,8 +238,8 @@ export const MusicPlayer: React.FC = () => {
                         onClick={togglePlay}
                         className={`relative w-10 h-10 rounded-xl flex items-center justify-center transition-all cursor-pointer border ${
                             isPlaying
-                                ? 'bg-cyan-500/20 border-cyan-400/60 text-cyan-300 shadow-[0_0_15px_rgba(0,240,255,0.25)]'
-                                : 'bg-bg-card border-bg-accent/80 text-text-muted hover:text-text-primary hover:border-cyan-500/30'
+                                ? 'bg-brand-accent-light border-brand-accent/40 text-brand-accent'
+                                : 'bg-bg-card border-bg-accent text-text-muted hover:text-text-primary hover:border-brand-accent/30'
                         }`}
                         title={isPlaying ? 'BGM 일시정지 (OFF)' : 'BGM 재생 (ON)'}
                     >
@@ -248,22 +248,22 @@ export const MusicPlayer: React.FC = () => {
                                 <motion.span 
                                     animate={{ height: ['40%', '100%', '60%', '100%', '30%'] }} 
                                     transition={{ repeat: Infinity, duration: 1.2, ease: "easeInOut" }}
-                                    className="w-0.5 bg-cyan-400 rounded-full" 
+                                    className="w-0.5 bg-brand-accent rounded-full" 
                                 />
                                 <motion.span 
                                     animate={{ height: ['80%', '30%', '100%', '50%', '90%'] }} 
                                     transition={{ repeat: Infinity, duration: 0.9, ease: "easeInOut" }}
-                                    className="w-0.5 bg-cyan-400 rounded-full" 
+                                    className="w-0.5 bg-brand-accent rounded-full" 
                                 />
                                 <motion.span 
                                     animate={{ height: ['50%', '90%', '40%', '100%', '60%'] }} 
                                     transition={{ repeat: Infinity, duration: 1.1, ease: "easeInOut" }}
-                                    className="w-0.5 bg-cyan-400 rounded-full" 
+                                    className="w-0.5 bg-brand-accent rounded-full" 
                                 />
                                 <motion.span 
                                     animate={{ height: ['100%', '40%', '80%', '30%', '70%'] }} 
                                     transition={{ repeat: Infinity, duration: 1.3, ease: "easeInOut" }}
-                                    className="w-0.5 bg-cyan-400 rounded-full" 
+                                    className="w-0.5 bg-brand-accent rounded-full" 
                                 />
                             </div>
                         ) : (
@@ -277,8 +277,8 @@ export const MusicPlayer: React.FC = () => {
                         className="flex flex-col cursor-pointer min-w-[130px] max-w-[180px] sm:max-w-[210px]"
                     >
                         <div className="flex items-center gap-1.5">
-                            <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 shrink-0" />
-                            <span className="font-serif text-xs font-bold text-text-primary truncate">
+                            <span className="w-1.5 h-1.5 rounded-full bg-brand-accent shrink-0" />
+                            <span className="font-sans text-xs font-bold text-text-primary truncate">
                                 {currentTrack.title}
                             </span>
                         </div>
@@ -299,7 +299,7 @@ export const MusicPlayer: React.FC = () => {
 
                         <button
                             onClick={togglePlay}
-                            className="p-1.5 rounded-lg hover:bg-bg-accent/60 text-text-muted hover:text-cyan-400 transition-colors cursor-pointer"
+                            className="p-1.5 rounded-lg hover:bg-bg-accent/60 text-text-muted hover:text-brand-accent transition-colors cursor-pointer"
                             title={isPlaying ? '일시정지' : '재생'}
                         >
                             {isPlaying ? <Pause size={15} /> : <Play size={15} />}
@@ -316,7 +316,7 @@ export const MusicPlayer: React.FC = () => {
                         <button
                             onClick={() => setShowPlaylist(!showPlaylist)}
                             className={`p-1.5 rounded-lg transition-colors cursor-pointer ${
-                                showPlaylist ? 'bg-cyan-500/20 text-cyan-300' : 'hover:bg-bg-accent/60 text-text-muted hover:text-text-primary'
+                                showPlaylist ? 'bg-brand-accent-light text-brand-accent' : 'hover:bg-bg-accent/60 text-text-muted hover:text-text-primary'
                             }`}
                             title="플레이리스트 보기"
                         >
@@ -348,7 +348,7 @@ export const MusicPlayer: React.FC = () => {
                             <div className="flex items-center gap-2 flex-grow">
                                 <button
                                     onClick={() => setIsMuted(!isMuted)}
-                                    className="text-text-muted hover:text-cyan-400 transition-colors cursor-pointer"
+                                    className="text-text-muted hover:text-brand-accent transition-colors cursor-pointer"
                                     title={isMuted ? '음소거 해제' : '음소거'}
                                 >
                                     {isMuted || volume === 0 ? <VolumeX size={14} /> : <Volume2 size={14} />}
@@ -363,7 +363,7 @@ export const MusicPlayer: React.FC = () => {
                                         setVolume(parseFloat(e.target.value));
                                         if (isMuted) setIsMuted(false);
                                     }}
-                                    className="w-full h-1 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-400"
+                                    className="w-full h-1 bg-bg-accent rounded-lg appearance-none cursor-pointer accent-brand-accent"
                                     title={`볼륨: ${Math.round((isMuted ? 0 : volume) * 100)}%`}
                                 />
                                 <span className="font-mono text-[10px] text-text-muted w-6 text-right">
@@ -376,8 +376,8 @@ export const MusicPlayer: React.FC = () => {
                                 onClick={() => setIsLoopOne(!isLoopOne)}
                                 className={`px-2 py-1 rounded-md text-[10px] font-mono flex items-center gap-1 border transition-all cursor-pointer ${
                                     isLoopOne 
-                                        ? 'bg-cyan-500/20 text-cyan-300 border-cyan-500/40' 
-                                        : 'bg-bg-card text-text-muted border-bg-accent/60 hover:text-text-primary'
+                                        ? 'bg-brand-accent-light text-brand-accent border-brand-accent/30' 
+                                        : 'bg-bg-card text-text-muted border-bg-accent hover:text-text-primary'
                                 }`}
                                 title={isLoopOne ? '한 곡 반복 재생 중' : '전체 플레이리스트 반복 재생 중'}
                             >

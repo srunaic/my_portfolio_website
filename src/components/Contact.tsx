@@ -5,11 +5,8 @@ import { BrandLogo } from './BrandLogo';
 export const Contact: React.FC = () => {
     return (
         <section id="contact" className="py-24 bg-bg-card/30 border-t border-bg-accent/40 relative overflow-hidden">
-            {/* Ambient Lighting */}
-            <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-cyan-500/5 rounded-full blur-[100px] pointer-events-none" />
-
             <div className="max-w-4xl mx-auto px-4 text-center relative z-10">
-                <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 text-xs font-mono font-semibold mb-4">
+                <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-brand-accent-light border border-brand-accent/20 text-brand-accent text-xs font-mono font-semibold uppercase tracking-wider mb-4">
                     <Send size={13} />
                     <span>GET IN TOUCH</span>
                 </div>
@@ -23,29 +20,29 @@ export const Contact: React.FC = () => {
                 </p>
 
                 <div className="grid md:grid-cols-3 gap-6 mb-12">
-                    <div className="flex flex-col items-center p-6 bg-bg-base/90 rounded-2xl border border-bg-accent/70 shadow-sm hover:border-cyan-500/40 hover:shadow-[0_0_20px_rgba(0,240,255,0.06)] transition-all group backdrop-blur-md">
-                        <div className="p-3 bg-cyan-500/10 rounded-xl text-cyan-400 mb-4 group-hover:scale-110 transition-transform border border-cyan-500/20">
+                    <div className="flex flex-col items-center p-6 bg-bg-card rounded-2xl border border-bg-accent shadow-sm hover:border-brand-accent/50 hover:shadow-md transition-all group">
+                        <div className="p-3 bg-brand-accent-light rounded-xl text-brand-accent mb-4 group-hover:scale-110 transition-transform border border-brand-accent/20">
                             <Mail size={24} />
                         </div>
-                        <h3 className="font-serif text-base font-bold text-text-primary mb-1">이메일 (Email)</h3>
-                        <a href="mailto:victoryka123@naver.com" className="text-text-muted hover:text-cyan-400 transition-colors text-sm font-mono font-medium">
+                        <h3 className="font-sans text-base font-bold text-text-primary mb-1">이메일 (Email)</h3>
+                        <a href="mailto:victoryka123@naver.com" className="text-text-muted hover:text-brand-accent transition-colors text-sm font-mono font-medium">
                             victoryka123@naver.com
                         </a>
                     </div>
 
-                    <div className="flex flex-col items-center p-6 bg-bg-base/90 rounded-2xl border border-bg-accent/70 shadow-sm hover:border-blue-500/40 hover:shadow-[0_0_20px_rgba(59,130,246,0.06)] transition-all group backdrop-blur-md">
-                        <div className="p-3 bg-blue-500/10 rounded-xl text-blue-400 mb-4 group-hover:scale-110 transition-transform border border-blue-500/20">
+                    <div className="flex flex-col items-center p-6 bg-bg-card rounded-2xl border border-bg-accent shadow-sm hover:border-brand-accent/50 hover:shadow-md transition-all group">
+                        <div className="p-3 bg-brand-accent-light rounded-xl text-brand-accent mb-4 group-hover:scale-110 transition-transform border border-brand-accent/20">
                             <Phone size={24} />
                         </div>
-                        <h3 className="font-serif text-base font-bold text-text-primary mb-1">연락처 (Phone)</h3>
+                        <h3 className="font-sans text-base font-bold text-text-primary mb-1">연락처 (Phone)</h3>
                         <p className="text-text-muted text-sm font-mono font-medium">010-5177-1243</p>
                     </div>
 
-                    <div className="flex flex-col items-center p-6 bg-bg-base/90 rounded-2xl border border-bg-accent/70 shadow-sm hover:border-purple-500/40 hover:shadow-[0_0_20px_rgba(168,85,247,0.06)] transition-all group backdrop-blur-md">
-                        <div className="p-3 bg-purple-500/10 rounded-xl text-purple-400 mb-4 group-hover:scale-110 transition-transform border border-purple-500/20">
+                    <div className="flex flex-col items-center p-6 bg-bg-card rounded-2xl border border-bg-accent shadow-sm hover:border-brand-accent/50 hover:shadow-md transition-all group">
+                        <div className="p-3 bg-brand-accent-light rounded-xl text-brand-accent mb-4 group-hover:scale-110 transition-transform border border-brand-accent/20">
                             <MapPin size={24} />
                         </div>
-                        <h3 className="font-serif text-base font-bold text-text-primary mb-1">근무지 (Location)</h3>
+                        <h3 className="font-sans text-base font-bold text-text-primary mb-1">근무지 (Location)</h3>
                         <p className="text-text-muted text-sm font-medium">대구광역시 (Daegu, Korea)</p>
                     </div>
                 </div>
@@ -55,12 +52,12 @@ export const Contact: React.FC = () => {
                         href="https://github.com/srunaic"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="px-6 py-3 bg-bg-card hover:bg-bg-card/80 text-text-primary rounded-xl border border-bg-accent/80 hover:border-cyan-500/40 transition-all flex items-center gap-2.5 font-mono text-sm shadow-sm"
+                        className="px-6 py-3 bg-bg-card hover:bg-brand-accent-light text-text-primary rounded-xl border border-bg-accent hover:border-brand-accent/40 transition-all flex items-center gap-2.5 font-mono text-sm shadow-sm"
                         aria-label="Visit Seonghyo's GitHub profile"
                     >
                         <Github size={18} />
                         <span>GitHub @srunaic</span>
-                        <ArrowUpRight size={14} className="text-cyan-400" />
+                        <ArrowUpRight size={14} className="text-brand-accent" />
                     </a>
                 </div>
 

@@ -13,10 +13,10 @@ const divisions = [
         badge: 'ACTION CLIENT & QA',
         metrics: '60+ FPS Realtime',
         techs: ['Unity 3D', 'C#', 'Combat QA', 'HLSL', '3D Max/Blender'],
-        accentGradient: 'from-cyan-500/20 via-blue-500/10 to-transparent',
-        borderGlow: 'hover:border-cyan-400/50 hover:shadow-[0_0_30px_rgba(0,240,255,0.12)]',
-        color: 'text-cyan-400',
-        bgPill: 'bg-cyan-500/10 border-cyan-500/30 text-cyan-300'
+        accentGradient: 'from-brand-accent/5 to-transparent',
+        borderGlow: 'hover:border-brand-accent/50 hover:shadow-md',
+        color: 'text-brand-accent',
+        bgPill: 'bg-brand-accent-light border-brand-accent/20 text-brand-accent'
     },
     {
         id: 'server',
@@ -28,39 +28,35 @@ const divisions = [
         badge: 'BACKEND & CLOUD',
         metrics: '99.9% High Availability',
         techs: ['Python', 'Django REST', 'MySQL / MSSQL', 'RESTful API', 'Docker'],
-        accentGradient: 'from-blue-600/20 via-indigo-600/10 to-transparent',
-        borderGlow: 'hover:border-blue-400/50 hover:shadow-[0_0_30px_rgba(59,130,246,0.12)]',
-        color: 'text-blue-400',
-        bgPill: 'bg-blue-500/10 border-blue-500/30 text-blue-300'
+        accentGradient: 'from-brand-accent/5 to-transparent',
+        borderGlow: 'hover:border-brand-accent/50 hover:shadow-md',
+        color: 'text-brand-accent',
+        bgPill: 'bg-brand-accent-light border-brand-accent/20 text-brand-accent'
     },
     {
         id: 'ai-iot',
         step: '03',
-        title: 'AI Agent & IoT Automation',
-        subtitle: '지능형 AI 에이전트 및 하드웨어 제어',
-        desc: 'LangChain & LLM 기반 데스크톱 AI 비서, 신경망 이상 감지 보안 모니터링, Raspberry Pi & PLC 센서 연동 자동화 및 GIS 공간 데이터 제어 시스템.',
+        title: 'AI Agent & Automation',
+        subtitle: '지능형 AI 에이전트 및 워크플로우 자동화',
+        desc: 'LangChain & LLM 기반 AI 에이전트 어시스턴트, 자연어 시스템 제어 및 업무 자동화 시스템.',
         icon: Brain,
-        badge: 'AI & HARDWARE',
+        badge: 'AI & AUTOMATION',
         metrics: 'Intelligent Automation',
-        techs: ['LangChain / LLM', 'TensorFlow', 'Raspberry Pi', 'PLC / Sensors', 'GIS Control'],
-        accentGradient: 'from-purple-600/20 via-pink-600/10 to-transparent',
-        borderGlow: 'hover:border-purple-400/50 hover:shadow-[0_0_30px_rgba(168,85,247,0.12)]',
-        color: 'text-purple-400',
-        bgPill: 'bg-purple-500/10 border-purple-500/30 text-purple-300'
+        techs: ['LangChain / LLM', 'AI Agent', 'Automation', 'Workflow'],
+        accentGradient: 'from-brand-accent/5 to-transparent',
+        borderGlow: 'hover:border-brand-accent/50 hover:shadow-md',
+        color: 'text-brand-accent',
+        bgPill: 'bg-brand-accent-light border-brand-accent/20 text-brand-accent'
     }
 ];
 
 export const CoreDivisions: React.FC = () => {
     return (
         <section id="divisions" className="py-24 bg-bg-base/60 border-t border-bg-accent/40 relative overflow-hidden">
-            {/* Ambient Lighting */}
-            <div className="absolute top-1/2 left-1/4 -translate-y-1/2 w-96 h-96 bg-cyan-500/5 rounded-full blur-3xl pointer-events-none" />
-            <div className="absolute top-1/2 right-1/4 -translate-y-1/2 w-96 h-96 bg-purple-500/5 rounded-full blur-3xl pointer-events-none" />
-
             <div className="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
                 {/* Section Header */}
                 <div className="flex flex-col items-center text-center mb-16">
-                    <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 text-xs font-semibold mb-3 tracking-wider font-mono">
+                    <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-brand-accent-light border border-brand-accent/20 text-brand-accent text-xs font-semibold mb-3 tracking-wider font-mono uppercase">
                         <Cpu size={14} />
                         <span>CORE ENGINEERING DIVISIONS</span>
                     </div>
@@ -83,7 +79,7 @@ export const CoreDivisions: React.FC = () => {
                                 whileInView={{ opacity: 1, y: 0 }}
                                 viewport={{ once: true, margin: "-80px" }}
                                 transition={{ duration: 0.5, delay: index * 0.15 }}
-                                className={`group relative bg-bg-card/40 border border-bg-accent/70 rounded-2xl p-8 flex flex-col justify-between backdrop-blur-md transition-all duration-300 ${div.borderGlow}`}
+                                className={`group relative bg-bg-card border border-bg-accent rounded-2xl p-8 flex flex-col justify-between shadow-sm transition-all duration-300 ${div.borderGlow}`}
                             >
                                 {/* Card Top Glow Gradient */}
                                 <div className={`absolute inset-0 bg-gradient-to-b ${div.accentGradient} rounded-2xl opacity-60 pointer-events-none`} />
@@ -105,7 +101,7 @@ export const CoreDivisions: React.FC = () => {
                                     </div>
 
                                     {/* Titles */}
-                                    <h3 className="font-serif text-xl font-bold text-text-primary mb-2 group-hover:text-cyan-300 transition-colors">
+                                    <h3 className="font-sans text-xl font-bold text-text-primary mb-2 group-hover:text-brand-accent transition-colors">
                                         {div.title}
                                     </h3>
                                     <p className={`text-xs font-semibold mb-4 tracking-wide ${div.color}`}>
@@ -122,7 +118,7 @@ export const CoreDivisions: React.FC = () => {
                                 <div className="relative z-10 pt-6 border-t border-bg-accent/40 mt-auto">
                                     <div className="flex items-center justify-between mb-3 text-xs">
                                         <span className="font-mono text-text-muted text-[11px]">Key Metric</span>
-                                        <span className="font-mono font-bold text-emerald-400 flex items-center gap-1">
+                                        <span className="font-mono font-bold text-success flex items-center gap-1">
                                             <ShieldCheck size={13} /> {div.metrics}
                                         </span>
                                     </div>
