@@ -1,5 +1,6 @@
+import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Sparkles, FileText, Image as ImageIcon, Lock, BookOpen, ShieldCheck } from 'lucide-react';
+import { Sparkles, FileText, Image as ImageIcon, Lock, BookOpen, ShieldCheck, X, ZoomIn } from 'lucide-react';
 
 // Luna AGI emphasis — SAFE, public-facing only.
 // No private source, no internal architecture, no marketing strategy,
@@ -41,6 +42,8 @@ const LUNA_DOCS = [
 ];
 
 export const Luna = () => {
+    const [lightboxImage, setLightboxImage] = useState<{ src: string; alt: string } | null>(null);
+
     return (
         <section id="luna" className="py-24 bg-bg-base border-t border-bg-accent/40 relative">
             <div className="max-w-6xl mx-auto px-4 sm:px-6">
@@ -108,18 +111,37 @@ export const Luna = () => {
                         </p>
                     </div>
 
-                    <div className="grid md:grid-cols-3 gap-4 p-4 bg-[#F1F0EB]">
-                        {LUNA_IMAGES.map((img, idx) => (
-                            <div key={idx} className="rounded-lg border border-bg-accent/60 overflow-hidden shadow-sm bg-white">
-                                <img
-                                    src={`${import.meta.env.BASE_URL}${img.src}`}
-                                    alt={img.alt}
-                                    className="w-full h-[220px] object-cover"
-                                    loading="lazy"
-                                />
-                            </div>
-                        ))}
+                    <div className="grid md:grid-cols-2 gap-4 p-4 bg-[#F1F0EB]">
+                        {LUNA_IMAGES.map((img, idx) => {
+                            const fullSrc = `${import.meta.env.BASE_URL}${img.src}`;
+                            return (
+                                <button
+                                    key={idx}
+                                    type="button"
+                                    onClick={() => setLightboxImage({ src: fullSrc, alt: img.alt })}
+                                    className="group relative rounded-lg border border-bg-accent/60 overflow-hidden shadow-sm bg-white text-left cursor-pointer hover:border-brand-accent/50 hover:shadow-md transition-all"
+                                    aria-label={`원본 이미지 확인: ${img.alt}`}
+                                >
+                                    <img
+                                        src={fullSrc}
+                                        alt={img.alt}
+                                        className="w-full h-[320px] object-contain bg-white"
+                                        loading="lazy"
+                                    />
+                                    <span className="absolute inset-0 flex items-center justify-center bg-black/0 group-hover:bg-black/10 transition-all">
+                                        <span className="opacity-0 group-hover:opacity-100 transition-opacity inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/90 text-text-primary text-xs font-semibold shadow-md border border-bg-accent">
+                                            <ZoomIn size={14} />
+                                            원본 확인
+                                        </span>
+                                    </span>
+                                </button>
+                            );
+                        })}
                     </div>
+
+                    <p className="px-6 pb-4 bg-[#F1F0EB] text-[11px] text-text-muted font-mono">
+                        이미지를 클릭하면 원본을 크게 확인할 수 있습니다.
+                    </p>
                 </div>
 
                 {/* Safe note */}
@@ -133,6 +155,34 @@ export const Luna = () => {
                     </p>
                 </div>
             </div>
+
+            {/* Lightbox modal */}
+            {lightboxImage && (
+                <div
+                    className="fixed inset-0 z-[100] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 sm:p-8"
+                    onClick={() => setLightboxImage(null)}
+                    role="dialog"
+                    aria-modal="true"
+                    aria-label={lightboxImage.alt}
+                >
+                    <button
+                        type="button"
+                        onClick={() => setLightboxImage(null)}
+                        className="absolute top-4 right-4 z-[101] p-2 rounded-full bg-white/90 hover:bg-white text-text-primary shadow-md border border-bg-accent transition-all"
+                        aria-label="닫기"
+                    >
+                        <X size={20} />
+                    </button>
+                    <div className="max-w-6xl max-h-full flex flex-col items-center" onClick={(e) => e.stopPropagation()}>
+                        <img
+                            src={lightboxImage.src}
+                            alt={lightboxImage.alt}
+                            className="max-w-full max-h-[85vh] object-contain rounded-lg border border-white/20 shadow-2xl"
+                        />
+                        <p className="mt-3 text-white/90 text-sm font-mono text-center">{lightboxImage.alt} · 원본 이미지</p>
+                    </div>
+                </div>
+            )}
         </section>
     );
 };
