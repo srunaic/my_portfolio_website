@@ -5,12 +5,12 @@ import { Sparkles, FileText, Image as ImageIcon, Lock, BookOpen, ShieldCheck } f
 // No private source, no internal architecture, no marketing strategy,
 // no links to private repositories. Content is document/image-description style.
 const LUNA_IMAGES = [
-    { src: '/luna-system.png', alt: 'Luna AGI 시스템 화면 1' },
-    { src: '/luna-system-1.png', alt: 'Luna AGI 시스템 화면 2' },
-    { src: '/luna-system-2.png', alt: 'Luna AGI 시스템 화면 3' },
-    { src: '/luna-system-3.png', alt: 'Luna AGI 시스템 화면 4' },
-    { src: '/luna-system-4.png', alt: 'Luna AGI 시스템 화면 5' },
-    { src: '/luna-system-5.png', alt: 'Luna AGI 시스템 화면 6' },
+    { src: 'luna-system.png', alt: 'Luna AGI 시스템 화면 1' },
+    { src: 'luna-system-1.png', alt: 'Luna AGI 시스템 화면 2' },
+    { src: 'luna-system-2.png', alt: 'Luna AGI 시스템 화면 3' },
+    { src: 'luna-system-3.png', alt: 'Luna AGI 시스템 화면 4' },
+    { src: 'luna-system-4.png', alt: 'Luna AGI 시스템 화면 5' },
+    { src: 'luna-system-5.png', alt: 'Luna AGI 시스템 화면 6' },
 ];
 
 const LUNA_DOCS = [
@@ -112,7 +112,7 @@ export const Luna = () => {
                         {LUNA_IMAGES.map((img, idx) => (
                             <div key={idx} className="rounded-lg border border-bg-accent/60 overflow-hidden shadow-sm bg-white">
                                 <img
-                                    src={new URL(img.src, import.meta.url).href}
+                                    src={`${import.meta.env.BASE_URL}${img.src}`}
                                     alt={img.alt}
                                     className="w-full h-[220px] object-cover"
                                     loading="lazy"
