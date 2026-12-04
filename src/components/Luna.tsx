@@ -79,6 +79,35 @@ export const Luna = () => {
                     })}
                 </div>
 
+                {/* Luna AGI system image (user-provided screenshot) */}
+                <div className="mt-12 rounded-2xl border border-bg-accent bg-bg-card shadow-sm overflow-hidden">
+                    <div className="p-6 border-b border-bg-accent">
+                        <div className="flex items-center gap-2 mb-3">
+                            <span className="p-1.5 bg-brand-accent-light border border-brand-accent/20 rounded-md text-brand-accent">
+                                <ImageIcon size={15} />
+                            </span>
+                            <span className="text-[11px] text-brand-accent font-semibold tracking-wide font-mono uppercase">
+                                이런 시스템
+                            </span>
+                        </div>
+                        <h3 className="font-sans text-lg font-bold text-text-primary mb-2">
+                            Luna AGI 시스템 화면
+                        </h3>
+                        <p className="text-text-muted text-[13px] leading-relaxed mb-4">
+                            위 이미지는 포트폴리오 소유자가 승인해 공개 가능한 Luna AGI 시스템 스크린샷입니다.
+                            실제 운영 화면·비공개 UI·데이터는 노출되지 않습니다.
+                        </p>
+                    </div>
+                    <div className="p-6 flex items-center justify-center bg-[#F1F0EB]">
+                        <img
+                            src="/luna-system.png"
+                            alt="Luna AGI 시스템 화면"
+                            className="max-w-full max-h-[400px] object-contain rounded-lg border border-bg-accent/60 shadow-sm"
+                            loading="lazy"
+                        />
+                    </div>
+                </div>
+
                 {/* Safe note */}
                 <div className="mt-8 flex items-start gap-3 rounded-xl border border-bg-accent bg-bg-card p-5 shadow-sm">
                     <span className="p-1.5 bg-brand-accent-light border border-brand-accent/20 rounded-md text-brand-accent flex-shrink-0">
