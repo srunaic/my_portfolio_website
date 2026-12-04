@@ -100,7 +100,7 @@ export const Luna = () => {
                     </div>
                     <div className="p-6 flex items-center justify-center bg-[#F1F0EB]">
                         <img
-                            src="/luna-system.png"
+                            src={new URL('/luna-system.png', import.meta.url).href}
                             alt="Luna AGI 시스템 화면"
                             className="max-w-full max-h-[400px] object-contain rounded-lg border border-bg-accent/60 shadow-sm"
                             loading="lazy"
