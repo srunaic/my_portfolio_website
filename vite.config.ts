@@ -16,7 +16,7 @@ export default defineConfig({
         name: '최성효 포트폴리오',
         short_name: 'CSH_Portfolio',
         description: 'Unity Client & Server Full-stack Developer Portfolio',
-        theme_color: '#000000',
+        theme_color: '#F7F6F2',
         icons: [
           {
             src: 'pwa-192x192.png',
