@@ -4,6 +4,15 @@ import { Sparkles, FileText, Image as ImageIcon, Lock, BookOpen, ShieldCheck } f
 // Luna AGI emphasis — SAFE, public-facing only.
 // No private source, no internal architecture, no marketing strategy,
 // no links to private repositories. Content is document/image-description style.
+const LUNA_IMAGES = [
+    { src: '/luna-system.png', alt: 'Luna AGI 시스템 화면 1' },
+    { src: '/luna-system-1.png', alt: 'Luna AGI 시스템 화면 2' },
+    { src: '/luna-system-2.png', alt: 'Luna AGI 시스템 화면 3' },
+    { src: '/luna-system-3.png', alt: 'Luna AGI 시스템 화면 4' },
+    { src: '/luna-system-4.png', alt: 'Luna AGI 시스템 화면 5' },
+    { src: '/luna-system-5.png', alt: 'Luna AGI 시스템 화면 6' },
+];
+
 const LUNA_DOCS = [
     {
         icon: BookOpen,
@@ -79,7 +88,7 @@ export const Luna = () => {
                     })}
                 </div>
 
-                {/* Luna AGI system image (user-provided screenshot) */}
+                {/* Luna AGI system images (user-provided screenshots) */}
                 <div className="mt-12 rounded-2xl border border-bg-accent bg-bg-card shadow-sm overflow-hidden">
                     <div className="p-6 border-b border-bg-accent">
                         <div className="flex items-center gap-2 mb-3">
@@ -94,17 +103,22 @@ export const Luna = () => {
                             Luna AGI 시스템 화면
                         </h3>
                         <p className="text-text-muted text-[13px] leading-relaxed mb-4">
-                            위 이미지는 포트폴리오 소유자가 승인해 공개 가능한 Luna AGI 시스템 스크린샷입니다.
+                            위 이미지들은 포트폴리오 소유자가 승인해 공개 가능한 Luna AGI 시스템 스크린샷입니다.
                             실제 운영 화면·비공개 UI·데이터는 노출되지 않습니다.
                         </p>
                     </div>
-                    <div className="p-6 flex items-center justify-center bg-[#F1F0EB]">
-                        <img
-                            src={new URL('/luna-system.png', import.meta.url).href}
-                            alt="Luna AGI 시스템 화면"
-                            className="max-w-full max-h-[400px] object-contain rounded-lg border border-bg-accent/60 shadow-sm"
-                            loading="lazy"
-                        />
+
+                    <div className="grid md:grid-cols-3 gap-4 p-4 bg-[#F1F0EB]">
+                        {LUNA_IMAGES.map((img, idx) => (
+                            <div key={idx} className="rounded-lg border border-bg-accent/60 overflow-hidden shadow-sm bg-white">
+                                <img
+                                    src={new URL(img.src, import.meta.url).href}
+                                    alt={img.alt}
+                                    className="w-full h-[220px] object-cover"
+                                    loading="lazy"
+                                />
+                            </div>
+                        ))}
                     </div>
                 </div>
 

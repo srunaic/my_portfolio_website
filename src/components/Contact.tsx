@@ -1,5 +1,5 @@
 import React from 'react';
-import { Mail, Phone, MapPin, Github, Send, ArrowUpRight } from 'lucide-react';
+import { Mail, Phone, MapPin, Github, Instagram, Send, ArrowUpRight } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
 
 export const Contact: React.FC = () => {
@@ -53,10 +53,47 @@ export const Contact: React.FC = () => {
                         target="_blank"
                         rel="noopener noreferrer"
                         className="px-6 py-3 bg-bg-card hover:bg-brand-accent-light text-text-primary rounded-xl border border-bg-accent hover:border-brand-accent/40 transition-all flex items-center gap-2.5 font-mono text-sm shadow-sm"
-                        aria-label="Visit Seonghyo's GitHub profile"
+                        aria-label="Visit srunaic's GitHub profile"
                     >
                         <Github size={18} />
                         <span>GitHub @srunaic</span>
+                        <ArrowUpRight size={14} className="text-brand-accent" />
+                    </a>
+
+                    {/* Social links */}
+                    <a
+                        href="https://www.instagram.com/p/DggjA4oj3_I/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="px-6 py-3 bg-bg-card hover:bg-brand-accent-light text-text-primary rounded-xl border border-bg-accent hover:border-brand-accent/40 transition-all flex items-center gap-2.5 font-mono text-sm shadow-sm"
+                        aria-label="Visit Instagram post"
+                    >
+                        <Instagram size={18} />
+                        <span>Instagram</span>
+                        <ArrowUpRight size={14} className="text-brand-accent" />
+                    </a>
+
+                    <a
+                        href="https://www.threads.com/@sruanic"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="px-6 py-3 bg-bg-card hover:bg-brand-accent-light text-text-primary rounded-xl border border-bg-accent hover:border-brand-accent/40 transition-all flex items-center gap-2.5 font-mono text-sm shadow-sm"
+                        aria-label="Visit Threads profile"
+                    >
+                        <span className="text-brand-accent font-bold">@sruanic</span>
+                        <span>Threads</span>
+                        <ArrowUpRight size={14} className="text-brand-accent" />
+                    </a>
+
+                    <a
+                        href="https://lunatrip123.blogspot.com/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="px-6 py-3 bg-bg-card hover:bg-brand-accent-light text-text-primary rounded-xl border border-bg-accent hover:border-brand-accent/40 transition-all flex items-center gap-2.5 font-mono text-sm shadow-sm"
+                        aria-label="Visit Blogspot blog"
+                    >
+                        <span className="text-brand-accent font-bold">lunatrip123</span>
+                        <span>Blogspot</span>
                         <ArrowUpRight size={14} className="text-brand-accent" />
                     </a>
                 </div>

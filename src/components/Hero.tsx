@@ -33,7 +33,7 @@ export const Hero = () => {
                     {/* Developer Name & Subtitle */}
                     <div className="flex flex-wrap items-center justify-center gap-3 mb-6">
                         <span className="text-xl md:text-2xl font-bold text-text-primary font-sans">
-                            최성효 (SeongHyo Choi)
+                            choiseong hyo
                         </span>
                         <span className="text-text-muted/60 hidden sm:inline">|</span>
                         <span className="text-sm md:text-base font-mono text-brand-accent font-semibold px-3 py-1 bg-brand-accent-light rounded-lg border border-brand-accent/20">
@@ -43,7 +43,7 @@ export const Hero = () => {
 
                     {/* Mission / Philosophy Description */}
                     <p className="text-text-muted max-w-3xl mx-auto mb-10 text-sm md:text-base leading-relaxed">
-                        몰입감 넘치는 가상세계를 구현하는 <strong>Unity 3D 게임 클라이언트 및 액션 검증</strong>부터, 대규모 동시 접속을 지탱하는 <strong>고성능 분산 백엔드 서버</strong>, 그리고 지능형 <strong>AI 에이전트 자동화 시스템</strong>까지—견고한 아키텍처와 엔지니어링 철학으로 차세대 소프트웨어를 창조합니다.
+                        Building immersive virtual worlds with <strong>Unity 3D game clients & action QA</strong>, high-concurrency <strong>distributed backend servers</strong>, and intelligent <strong>AI agent automation systems</strong>—crafting next-generation software with solid architecture and engineering philosophy.
                     </p>
 
                     {/* Key Metrics Stats Dashboard (Impact KPIs) */}
