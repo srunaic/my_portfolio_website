@@ -287,8 +287,8 @@ export const ProjectThumbnail: React.FC<ThumbnailProps> = ({ projectId, classNam
                         <text x="50" y="60" fill="#f87171" fontSize="8" fontFamily="monospace">INTRUSION DETECTED</text>
                         <text x="50" y="75" fill="#34d399" fontSize="7.5" fontFamily="monospace">AUTO-BLOCK: ACTIVE</text>
 
-                        <text x="225" y="70" fill="#c084fc" fontSize="8" fontFamily="monospace">TENSORFLOW</text>
-                        <text x="225" y="85" fill="#94a3b8" fontSize="7.5" fontFamily="monospace">NEURAL DEFENSE</text>
+                        <text x="225" y="70" fill="#c084fc" fontSize="8" fontFamily="monospace">NODE.JS</text>
+                        <text x="225" y="85" fill="#94a3b8" fontSize="7.5" fontFamily="monospace">ACTIVE DEFENSE</text>
                     </svg>
 
                     <div className="absolute bottom-3 left-4 px-2.5 py-0.5 rounded-full bg-slate-900/90 border border-red-500/30 text-[10px] font-mono text-red-400 backdrop-blur-md">
@@ -318,7 +318,7 @@ export const ProjectThumbnail: React.FC<ThumbnailProps> = ({ projectId, classNam
                         <circle cx="160" cy="115" r="4" fill="#ef4444" />
 
                         <text x="50" y="38" fill="#2dd4bf" fontSize="8" fontFamily="monospace">GIS INFRASTRUCTURE</text>
-                        <text x="210" y="130" fill="#94a3b8" fontSize="7.5" fontFamily="monospace">C# .NET Controller</text>
+                        <text x="210" y="130" fill="#94a3b8" fontSize="7.5" fontFamily="monospace">Leaflet.js · Edge API</text>
                     </svg>
 
                     <div className="absolute bottom-3 left-4 px-2.5 py-0.5 rounded-full bg-slate-900/90 border border-teal-500/30 text-[10px] font-mono text-teal-400 backdrop-blur-md">
