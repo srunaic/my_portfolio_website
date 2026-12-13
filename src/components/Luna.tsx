@@ -1,18 +1,11 @@
-import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Sparkles, FileText, Image as ImageIcon, Lock, BookOpen, ShieldCheck, X, ZoomIn } from 'lucide-react';
+import { Sparkles, FileText, Image as ImageIcon, Lock, BookOpen, ShieldCheck } from 'lucide-react';
 
 // Luna AGI emphasis — SAFE, public-facing only.
 // No private source, no internal architecture, no marketing strategy,
 // no links to private repositories. Content is document/image-description style.
-const LUNA_IMAGES = [
-    { src: 'luna-system.png', alt: 'Luna AGI 시스템 화면 1' },
-    { src: 'luna-system-1.png', alt: 'Luna AGI 시스템 화면 2' },
-    { src: 'luna-system-2.png', alt: 'Luna AGI 시스템 화면 3' },
-    { src: 'luna-system-3.png', alt: 'Luna AGI 시스템 화면 4' },
-    { src: 'luna-system-4.png', alt: 'Luna AGI 시스템 화면 5' },
-    { src: 'luna-system-5.png', alt: 'Luna AGI 시스템 화면 6' },
-];
+// No product screenshots: the system UI and internal screens are intentionally
+// not published here (patent-sensitive), only a portfolio-level introduction.
 
 const LUNA_DOCS = [
     {
@@ -42,8 +35,6 @@ const LUNA_DOCS = [
 ];
 
 export const Luna = () => {
-    const [lightboxImage, setLightboxImage] = useState<{ src: string; alt: string } | null>(null);
-
     return (
         <section id="luna" className="py-24 bg-bg-base border-t border-bg-accent/40 relative">
             <div className="max-w-6xl mx-auto px-4 sm:px-6">
@@ -91,98 +82,17 @@ export const Luna = () => {
                     })}
                 </div>
 
-                {/* Luna AGI system images (user-provided screenshots) */}
-                <div className="mt-12 rounded-2xl border border-bg-accent bg-bg-card shadow-sm overflow-hidden">
-                    <div className="p-6 border-b border-bg-accent">
-                        <div className="flex items-center gap-2 mb-3">
-                            <span className="p-1.5 bg-brand-accent-light border border-brand-accent/20 rounded-md text-brand-accent">
-                                <ImageIcon size={15} />
-                            </span>
-                            <span className="text-[11px] text-brand-accent font-semibold tracking-wide font-mono uppercase">
-                                이런 시스템
-                            </span>
-                        </div>
-                        <h3 className="font-sans text-lg font-bold text-text-primary mb-2">
-                            Luna AGI 시스템 화면
-                        </h3>
-                        <p className="text-text-muted text-[13px] leading-relaxed mb-4">
-                            위 이미지들은 포트폴리오 소유자가 승인해 공개 가능한 Luna AGI 시스템 스크린샷입니다.
-                            실제 운영 화면·비공개 UI·데이터는 노출되지 않습니다.
-                        </p>
-                    </div>
-
-                    <div className="grid md:grid-cols-2 gap-4 p-4 bg-[#F1F0EB]">
-                        {LUNA_IMAGES.map((img, idx) => {
-                            const fullSrc = `${import.meta.env.BASE_URL}${img.src}`;
-                            return (
-                                <button
-                                    key={idx}
-                                    type="button"
-                                    onClick={() => setLightboxImage({ src: fullSrc, alt: img.alt })}
-                                    className="group relative rounded-lg border border-bg-accent/60 overflow-hidden shadow-sm bg-white text-left cursor-pointer hover:border-brand-accent/50 hover:shadow-md transition-all"
-                                    aria-label={`원본 이미지 확인: ${img.alt}`}
-                                >
-                                    <img
-                                        src={fullSrc}
-                                        alt={img.alt}
-                                        className="w-full h-[320px] object-contain bg-white"
-                                        loading="lazy"
-                                    />
-                                    <span className="absolute inset-0 flex items-center justify-center bg-black/0 group-hover:bg-black/10 transition-all">
-                                        <span className="opacity-0 group-hover:opacity-100 transition-opacity inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/90 text-text-primary text-xs font-semibold shadow-md border border-bg-accent">
-                                            <ZoomIn size={14} />
-                                            원본 확인
-                                        </span>
-                                    </span>
-                                </button>
-                            );
-                        })}
-                    </div>
-
-                    <p className="px-6 pb-4 bg-[#F1F0EB] text-[11px] text-text-muted font-mono">
-                        이미지를 클릭하면 원본을 크게 확인할 수 있습니다.
-                    </p>
-                </div>
-
                 {/* Safe note */}
                 <div className="mt-8 flex items-start gap-3 rounded-xl border border-bg-accent bg-bg-card p-5 shadow-sm">
                     <span className="p-1.5 bg-brand-accent-light border border-brand-accent/20 rounded-md text-brand-accent flex-shrink-0">
                         <ShieldCheck size={16} />
                     </span>
                     <p className="text-text-muted text-[13px] leading-relaxed">
-                        위 내용은 공개 가능한 설명용 문구이며, <strong className="text-text-primary">실제 스크린샷·공개 문서·이미지는 소유자가 승인한 자료로만 교체</strong>됩니다.
-                        비공개 소스 코드, 내부 아키텍처, 마케팅 전략, 운영 데이터는 이 페이지에 포함하지 않습니다.
+                        위 내용은 공개 가능한 설명용 문구이며, <strong className="text-text-primary">시스템 화면·내부 UI·운영 데이터는 게재하지 않습니다</strong>.
+                        비공개 소스 코드, 내부 아키텍처, 마케팅 전략은 이 페이지에 포함하지 않습니다.
                     </p>
                 </div>
             </div>
-
-            {/* Lightbox modal */}
-            {lightboxImage && (
-                <div
-                    className="fixed inset-0 z-[100] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 sm:p-8"
-                    onClick={() => setLightboxImage(null)}
-                    role="dialog"
-                    aria-modal="true"
-                    aria-label={lightboxImage.alt}
-                >
-                    <button
-                        type="button"
-                        onClick={() => setLightboxImage(null)}
-                        className="absolute top-4 right-4 z-[101] p-2 rounded-full bg-white/90 hover:bg-white text-text-primary shadow-md border border-bg-accent transition-all"
-                        aria-label="닫기"
-                    >
-                        <X size={20} />
-                    </button>
-                    <div className="max-w-6xl max-h-full flex flex-col items-center" onClick={(e) => e.stopPropagation()}>
-                        <img
-                            src={lightboxImage.src}
-                            alt={lightboxImage.alt}
-                            className="max-w-full max-h-[85vh] object-contain rounded-lg border border-white/20 shadow-2xl"
-                        />
-                        <p className="mt-3 text-white/90 text-sm font-mono text-center">{lightboxImage.alt} · 원본 이미지</p>
-                    </div>
-                </div>
-            )}
         </section>
     );
 };
