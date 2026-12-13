@@ -25,6 +25,8 @@ const CATEGORIES: CategoryItem[] = [
     { id: 'all', label: '전체' },
     { id: 'game-server', label: '게임 & 서버' },
     { id: 'ai', label: '인공지능 & 자동화' },
+    { id: 'web-iot', label: '웹, IoT & GIS' },
+    { id: 'egov-nexacro', label: '전자정부 & 넥사크로' },
     { id: 'docs', label: '기획 & 문서', hidden: true } // UI 숨김 처리 (추후 복원 및 백업 가능)
 ];
 
@@ -37,6 +39,66 @@ const projects: Project[] = [
         desc: "천사냥이 루나의 이야기와 감성적인 스토리를 담은 유니티(Unity 3D) 기반 미연시(비주얼 노벨) 연애 시뮬레이션 게임. 대사 엔진, 선택지 분기 시스템, 캐릭터 인터랙션 및 멀티 엔딩 시나리오 기획 구현.",
         tech: ["Unity 3D", "C#", "Visual Novel", "Game Design", "Scenario"],
         link: "https://github.com/srunaic/Virtual-Server---Test?tab=readme-ov-file",
+        isRepo: true
+    },
+    {
+        id: "design-ai-support",
+        category: "ai",
+        title: "Design AI Agent Support",
+        type: "인공지능 / 작업 자동화 (AI Automation)",
+        desc: "워크플로우 자동화 및 크리에이티브 시각 디자인 영역을 보조하는 기계학습 기반의 설계 시스템.",
+        tech: ["Python", "AI", "Automation", "LLM"],
+        link: "https://github.com/srunaic/design-ai-agent-support",
+        isRepo: true
+    },
+    {
+        id: "ai-hacker-protection",
+        category: "ai",
+        title: "AI Hacker Protection",
+        type: "인공지능 / 사이버 보안 (Security AI)",
+        desc: "개인 사용자를 위한 방어 전용 AI 보안 에이전트. 문자·메일 피싱 탐지, 계정 보안 점검, PC 프로세스 이상 행위 모니터링, 방화벽 로그 기반 IP 방어 레이더, Wi-Fi 취약 설정 스캔을 하나의 위험도 평가 엔진으로 통합하고 AES-256 암호화로 로컬 저장한다.",
+        tech: ["Node.js", "Express", "Security AI", "Firewall Control", "AES-256"],
+        link: "https://github.com/srunaic/AI_Hacker_Protection",
+        isRepo: true
+    },
+    {
+        id: "korea-history-cbt",
+        category: "web-iot",
+        title: "Korea History CBT & Excel System",
+        type: "온라인 교구재 개발 (EdTech & CBT System)",
+        desc: "정규화된 국가 시험 데이터 기반의 77개 불변 출제 공식 엑셀 DB와 1:1 연동되는 무설치 웹 CBT 문제은행. 1초 즉각 채점, OMR 번호판, 키보드 단축키 및 엑셀 일체형 뷰어를 갖춘 한국사능력검정 실전 맞춤형 디지털 교구재.",
+        tech: ["JavaScript", "HTML5/CSS3", "Excel DB", "Supabase", "CBT Engine"],
+        link: "https://github.com/srunaic/Korea_History_Exel_CBT_System",
+        isRepo: true
+    },
+    {
+        id: "traffic-gis",
+        category: "web-iot",
+        title: "Traffic GIS Controller",
+        type: "GIS 시스템 / 인프라 제어 (GIS Control)",
+        desc: "QGIS 데이터 파이프라인 기반의 실시간 교통·대중교통 시각화 시스템. 전국 주요 도시 ITS 데이터를 5분 주기로 동기화하고, 도로 중심선 곡률을 따라가는 공간 정합성 렌더링과 정류장 밀도 히트맵·300m 생활권 버퍼 분석을 제공한다. Cloudflare Pages Functions 서버리스로 라이브 운영 중.",
+        tech: ["Leaflet.js", "QGIS", "GeoJSON", "Cloudflare Pages", "Vanilla JS"],
+        link: "https://github.com/srunaic/TrafficGIS_Controller",
+        isRepo: true
+    },
+    {
+        id: "sensor-plc",
+        category: "web-iot",
+        title: "Sensor & PLC Raspberry Pi",
+        type: "IoT 하드웨어 연동 (Hardware & IoT)",
+        desc: "라즈베리 파이 엣지 컬렉터가 Modbus/TCP로 PLC 데이터를 수집해 Supabase로 전송하는 산업 가스 안전 모니터링 시스템. 가스 농도 40PPM 초과 시 밸브를 자동 차단(인터락)하고 모든 경보 이력을 클라우드에 영구 기록하며, React 대시보드로 실시간 관제한다.",
+        tech: ["Raspberry Pi", "PLC Modbus/TCP", "Python", "Supabase Realtime", "React"],
+        link: "https://github.com/srunaic/sensor_plc_rasberrypie-",
+        isRepo: true
+    },
+    {
+        id: "integrated-learning-materials",
+        category: "egov-nexacro",
+        title: "Integrated Learning Materials",
+        type: "전자정부 & 넥사크로 (eGovFrame & Nexacro)",
+        desc: "eGovFrame 4.x·Nexacro N·Oracle DB 기반 스마트시티 공공시설·시민 민원 통합관제 시스템. Spring Boot 3.2 백엔드와 Nexacro Dataset 바인딩, GitHub Actions 자동 배포, Cloudflare 라이브 데모까지 이어지는 엔터프라이즈 아키텍처를 구현했다.",
+        tech: ["eGovFramework 4.x", "Nexacro N", "Spring Boot", "Oracle DB", "MyBatis"],
+        link: "https://github.com/srunaic/Integrated_learning_materials",
         isRepo: true
     },
     /* 
@@ -78,16 +140,6 @@ const projects: Project[] = [
         hidden: true
     },
     */
-    {
-        id: "design-ai-support",
-        category: "ai",
-        title: "Design AI Agent Support",
-        type: "인공지능 / 작업 자동화 (AI Automation)",
-        desc: "워크플로우 자동화 및 크리에이티브 시각 디자인 영역을 보조하는 기계학습 기반의 설계 시스템.",
-        tech: ["Python", "AI", "Automation", "LLM"],
-        link: "https://github.com/srunaic/design-ai-agent-support",
-        isRepo: true
-    }
 ];
 
 export const Projects = () => {
@@ -221,4 +273,3 @@ export const Projects = () => {
         </section>
     );
 };
-
