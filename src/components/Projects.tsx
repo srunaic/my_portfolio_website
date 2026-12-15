@@ -39,7 +39,8 @@ const projects: Project[] = [
         desc: "천사냥이 루나의 이야기와 감성적인 스토리를 담은 유니티(Unity 3D) 기반 미연시(비주얼 노벨) 연애 시뮬레이션 게임. 대사 엔진, 선택지 분기 시스템, 캐릭터 인터랙션 및 멀티 엔딩 시나리오 기획 구현.",
         tech: ["Unity 3D", "C#", "Visual Novel", "Game Design", "Scenario"],
         link: "https://github.com/srunaic/Virtual-Server---Test?tab=readme-ov-file",
-        isRepo: true
+        isRepo: true,
+        hidden: true // 화면 숨김 처리 (데이터는 보존, 추후 복원 가능)
     },
     {
         id: "design-ai-support",
@@ -146,8 +147,11 @@ export const Projects = () => {
     const [activeCategory, setActiveCategory] = useState<string>('all');
 
     // 화면에 표시할 활성 카테고리 및 프로젝트 목록
-    const visibleCategories = CATEGORIES.filter(c => !c.hidden);
+    // 카테고리는 표시 가능한 프로젝트가 하나 이상 있을 때만 노출 (빈 탭/0개 카운트 방지)
     const visibleProjects = projects.filter(p => !p.hidden);
+    const visibleCategories = CATEGORIES.filter(
+        c => !c.hidden && (c.id === 'all' || visibleProjects.some(p => p.category === c.id))
+    );
 
     const filteredProjects = activeCategory === 'all'
         ? visibleProjects
