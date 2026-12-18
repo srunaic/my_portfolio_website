@@ -105,10 +105,10 @@ export const Sidebar = ({
         <div className="p-3.5 border-t border-bg-accent bg-bg-card flex items-center justify-between flex-shrink-0">
           <div className="flex items-center gap-2.5">
             <div className="w-8 h-8 rounded-full bg-brand-accent-light text-brand-accent flex items-center justify-center font-semibold text-[0.8rem] border border-bg-accent">
-              CH
+              SR
             </div>
             <div className="leading-tight">
-              <div className="text-[0.82rem] font-semibold text-text-primary">choiseong hyo</div>
+              <div className="text-[0.82rem] font-semibold text-text-primary">Srunaic</div>
               <div className="text-[0.7rem] text-text-muted">Client & Cloud Backend Engineer</div>
             </div>
           </div>

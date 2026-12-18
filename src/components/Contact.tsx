@@ -1,5 +1,5 @@
 import React from 'react';
-import { Mail, Phone, MapPin, Github, Instagram, Send, ArrowUpRight } from 'lucide-react';
+import { Github, Instagram, Send, ArrowUpRight } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
 
 export const Contact: React.FC = () => {
@@ -16,36 +16,8 @@ export const Contact: React.FC = () => {
                 </h2>
 
                 <p className="text-text-muted mb-12 text-sm md:text-base leading-relaxed max-w-xl mx-auto">
-                    전화 부재중 일시 메일 남겨주시기 바랍니다.
+                    인터뷰 및 협업 문의는 아래 GitHub 프로필을 통해 연락해 주시기 바랍니다.
                 </p>
-
-                <div className="grid md:grid-cols-3 gap-6 mb-12">
-                    <div className="flex flex-col items-center p-6 bg-bg-card rounded-2xl border border-bg-accent shadow-sm hover:border-brand-accent/50 hover:shadow-md transition-all group">
-                        <div className="p-3 bg-brand-accent-light rounded-xl text-brand-accent mb-4 group-hover:scale-110 transition-transform border border-brand-accent/20">
-                            <Mail size={24} />
-                        </div>
-                        <h3 className="font-sans text-base font-bold text-text-primary mb-1">이메일 (Email)</h3>
-                        <a href="mailto:victoryka123@naver.com" className="text-text-muted hover:text-brand-accent transition-colors text-sm font-mono font-medium">
-                            victoryka123@naver.com
-                        </a>
-                    </div>
-
-                    <div className="flex flex-col items-center p-6 bg-bg-card rounded-2xl border border-bg-accent shadow-sm hover:border-brand-accent/50 hover:shadow-md transition-all group">
-                        <div className="p-3 bg-brand-accent-light rounded-xl text-brand-accent mb-4 group-hover:scale-110 transition-transform border border-brand-accent/20">
-                            <Phone size={24} />
-                        </div>
-                        <h3 className="font-sans text-base font-bold text-text-primary mb-1">연락처 (Phone)</h3>
-                        <p className="text-text-muted text-sm font-mono font-medium">010-5177-1243</p>
-                    </div>
-
-                    <div className="flex flex-col items-center p-6 bg-bg-card rounded-2xl border border-bg-accent shadow-sm hover:border-brand-accent/50 hover:shadow-md transition-all group">
-                        <div className="p-3 bg-brand-accent-light rounded-xl text-brand-accent mb-4 group-hover:scale-110 transition-transform border border-brand-accent/20">
-                            <MapPin size={24} />
-                        </div>
-                        <h3 className="font-sans text-base font-bold text-text-primary mb-1">근무지 (Location)</h3>
-                        <p className="text-text-muted text-sm font-medium">대구광역시 (Daegu, Korea)</p>
-                    </div>
-                </div>
 
                 <div className="flex justify-center gap-4 mb-16">
                     <a
@@ -102,7 +74,7 @@ export const Contact: React.FC = () => {
                 <footer className="pt-8 border-t border-bg-accent/40 flex flex-col sm:flex-row items-center justify-between text-text-muted text-xs font-mono gap-4">
                     <div className="flex items-center gap-2.5">
                         <BrandLogo size={20} />
-                        <span>SEONGHYO CHOI — R&D TECH STUDIO</span>
+                        <span>SRUNAIC — R&D TECH STUDIO</span>
                     </div>
                     <div>
                         © 2026 All Rights Reserved. Built with React & TypeScript.

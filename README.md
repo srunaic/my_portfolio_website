@@ -1,4 +1,4 @@
-# Choi Seong-hyo Portfolio Website
+# Srunaic Portfolio Website
 
 ## 아래링크로 반드시 접속해주세요。 
 

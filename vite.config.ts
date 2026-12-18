@@ -28,8 +28,8 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['vite.svg'],
       manifest: {
-        name: '최성효 포트폴리오',
-        short_name: 'CSH_Portfolio',
+        name: 'Srunaic 포트폴리오',
+        short_name: 'Srunaic',
         description: 'Unity Client & Server Full-stack Developer Portfolio',
         theme_color: '#F7F6F2',
         icons: [

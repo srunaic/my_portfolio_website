@@ -33,7 +33,7 @@ export const Hero = () => {
                     {/* Developer Name & Subtitle */}
                     <div className="flex flex-wrap items-center justify-center gap-3 mb-6">
                         <span className="text-xl md:text-2xl font-bold text-text-primary font-sans">
-                            choiseong hyo
+                            Srunaic
                         </span>
                         <span className="text-text-muted/60 hidden sm:inline">|</span>
                         <span className="text-sm md:text-base font-mono text-brand-accent font-semibold px-3 py-1 bg-brand-accent-light rounded-lg border border-brand-accent/20">
