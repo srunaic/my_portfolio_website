@@ -81,7 +81,7 @@ export const Luna = () => {
                             </div>
                             <p className="text-[13px] text-text-muted leading-relaxed">
                                 공개 웹 앱으로 운영 중 · 내부 소스/운영 데이터는 비공개
-                                <span className="block sm:inline sm:ml-1 text-text-light">
+                                <span className="block text-text-light mt-0.5">
                                     별도 설치 없이 브라우저에서 바로 사용할 수 있습니다.
                                 </span>
                             </p>
