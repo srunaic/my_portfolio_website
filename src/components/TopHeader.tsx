@@ -1,5 +1,6 @@
-import { Menu, X } from 'lucide-react';
+import { Menu, X, ExternalLink } from 'lucide-react';
 import type { NavItem } from '../App';
+import { LUNA_APP_URL } from '../data/links';
 
 export const TopHeader = ({
   items,
@@ -48,6 +49,17 @@ export const TopHeader = ({
       </div>
 
       <div className="flex items-center gap-2 flex-shrink-0">
+        <a
+          href={LUNA_APP_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1.5 rounded-full bg-brand-accent px-3 py-1.5 text-white text-[0.78rem] font-semibold hover:bg-brand-accent-hover transition-colors"
+          aria-label="LUNA AGI 고객용 앱 열기 (새 창)"
+        >
+          <span className="w-[6px] h-[6px] rounded-full bg-white/90" />
+          <span className="whitespace-nowrap">LUNA AGI 체험</span>
+          <ExternalLink size={12} className="opacity-80" />
+        </a>
         <span className="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-bg-base border border-bg-accent text-text-muted text-[0.75rem] font-medium">
           <span className="w-[7px] h-[7px] rounded-full bg-success" />
           Portfolio

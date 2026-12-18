@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
-import { ChevronDown, Activity, Layers, ArrowUpRight, Zap } from 'lucide-react';
+import { ChevronDown, Activity, Layers, ArrowUpRight, Zap, ExternalLink, Sparkles } from 'lucide-react';
+import { LUNA_APP_URL } from '../data/links';
 
 export const Hero = () => {
     const handleScrollDown = () => {
@@ -21,6 +22,41 @@ export const Hero = () => {
                         <span className="w-2 h-2 rounded-full bg-brand-accent animate-ping" />
                         <span>ENGINEERING PORTFOLIO & R&D PLATFORM</span>
                     </div>
+
+                    {/* LUNA AGI Live Banner */}
+                    <motion.a
+                        href={LUNA_APP_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        initial={{ opacity: 0, y: 15 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.8, delay: 0.15, ease: "easeOut" }}
+                        whileHover={{ scale: 1.01 }}
+                        className="group w-full max-w-3xl mb-8 flex items-center gap-3 sm:gap-4 rounded-2xl border border-brand-accent/25 bg-bg-card px-4 sm:px-5 py-3.5 shadow-sm hover:shadow-md hover:border-brand-accent/60 transition-all text-left"
+                    >
+                        <span className="relative flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-xl bg-success-bg border border-success/25 text-success">
+                            <span className="absolute top-1 right-1 w-2 h-2 rounded-full bg-success animate-ping" />
+                            <Sparkles size={16} />
+                        </span>
+                        <div className="min-w-0 flex-1">
+                            <div className="flex items-center gap-2 flex-wrap">
+                                <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-success">
+                                    Live
+                                </span>
+                                <span className="text-sm font-semibold text-text-primary">
+                                    LUNA AGI 고객용 웹 앱 공개 운영 중
+                                </span>
+                            </div>
+                            <p className="text-[13px] text-text-muted leading-snug mt-0.5 truncate">
+                                개인 AI 에이전트 — 웹에서 바로 체험해 보세요
+                            </p>
+                        </div>
+                        <span className="hidden sm:inline-flex items-center gap-1.5 flex-shrink-0 rounded-lg border border-brand-accent/25 bg-brand-accent-light px-3 py-1.5 text-brand-accent text-xs font-semibold group-hover:bg-brand-accent group-hover:text-white transition-colors">
+                            바로 체험하기
+                            <ExternalLink size={13} />
+                        </span>
+                        <ExternalLink size={16} className="sm:hidden flex-shrink-0 text-brand-accent" />
+                    </motion.a>
 
                     {/* Main Headline */}
                     <h1 className="font-sans text-4xl sm:text-6xl md:text-7xl font-bold mb-6 text-text-primary tracking-tight leading-[1.15] max-w-5xl">
@@ -95,6 +131,18 @@ export const Hero = () => {
                             <span>프로젝트 포트폴리오 탐색</span>
                             <ArrowUpRight size={18} />
                         </motion.button>
+
+                        <motion.a
+                            href={LUNA_APP_URL}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            whileHover={{ scale: 1.02 }}
+                            whileTap={{ scale: 0.98 }}
+                            className="px-7 py-4 bg-bg-card hover:bg-brand-accent-light text-brand-accent rounded-xl font-semibold border border-brand-accent/40 transition-all inline-flex items-center gap-2 cursor-pointer text-sm md:text-base"
+                        >
+                            <span>LUNA AGI 고객용 앱 열기</span>
+                            <ExternalLink size={17} />
+                        </motion.a>
 
                         <motion.button
                             whileHover={{ scale: 1.02 }}
