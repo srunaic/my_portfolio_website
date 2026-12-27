@@ -26,6 +26,9 @@ export default defineConfig({
     tailwindcss(),
     VitePWA({
       registerType: 'autoUpdate',
+      // 자동 업데이트(새 서비스워커 활성화 시 자동 새로고침)를 위해
+      // virtual:pwa-register로 직접 등록한다 (src/main.tsx).
+      injectRegister: null,
       includeAssets: ['vite.svg'],
       manifest: {
         name: 'Srunaic 포트폴리오',
