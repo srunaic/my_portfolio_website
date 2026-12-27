@@ -6,6 +6,7 @@ import { Luna } from './components/Luna';
 import { CoreDivisions } from './components/CoreDivisions';
 import { Skills } from './components/Skills';
 import { Projects } from './components/Projects';
+import { YouTubeSection } from './components/YouTubeSection';
 import { Contact } from './components/Contact';
 import { MusicPlayer } from './components/MusicPlayer';
 
@@ -22,7 +23,8 @@ export const navItems: NavItem[] = [
   { label: '핵심 도메인', id: 'divisions', step: '03' },
   { label: '기술 스택', id: 'skills', step: '04' },
   { label: '주요 프로젝트', id: 'projects', step: '05' },
-  { label: '연락처', id: 'contact', step: '06' },
+  { label: '유튜브', id: 'youtube', step: '06' },
+  { label: '연락처', id: 'contact', step: '07' },
 ];
 
 function App() {
@@ -91,6 +93,7 @@ function App() {
           <CoreDivisions />
           <Skills />
           <Projects />
+          <YouTubeSection />
           <Contact />
         </main>
       </div>

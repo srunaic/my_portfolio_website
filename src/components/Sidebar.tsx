@@ -1,5 +1,5 @@
 import type { ComponentType } from 'react';
-import { Gamepad2, Sparkles, Layers, Cpu, Terminal, LayoutGrid, Mail } from 'lucide-react';
+import { Gamepad2, Sparkles, Layers, Cpu, Terminal, LayoutGrid, Youtube, Mail } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
 import type { NavItem } from '../App';
 
@@ -9,6 +9,7 @@ const ICONS: Record<string, ComponentType<{ size?: number }>> = {
   divisions: Layers,
   skills: Terminal,
   projects: Gamepad2,
+  youtube: Youtube,
   contact: Mail,
 };
 

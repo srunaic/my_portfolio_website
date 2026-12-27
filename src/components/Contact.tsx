@@ -1,6 +1,7 @@
 import React from 'react';
-import { Github, Instagram, Send, ArrowUpRight } from 'lucide-react';
+import { Github, Instagram, Youtube, Send, ArrowUpRight } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
+import { YOUTUBE_CHANNEL_URL } from '../data/links';
 
 export const Contact: React.FC = () => {
     return (
@@ -19,7 +20,20 @@ export const Contact: React.FC = () => {
                     인터뷰 및 협업 문의는 아래 GitHub 프로필을 통해 연락해 주시기 바랍니다.
                 </p>
 
-                <div className="flex justify-center gap-4 mb-16">
+                <div className="flex flex-wrap justify-center gap-4 mb-16">
+                    {/* Official YouTube channel */}
+                    <a
+                        href={YOUTUBE_CHANNEL_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="px-6 py-3 bg-[#FF0000] hover:bg-[#CC0000] text-white rounded-xl border border-transparent transition-all flex items-center gap-2.5 font-mono text-sm shadow-sm"
+                        aria-label="Visit YouTube channel 우리집 메이드 3인방"
+                    >
+                        <Youtube size={18} />
+                        <span>YouTube</span>
+                        <ArrowUpRight size={14} />
+                    </a>
+
                     <a
                         href="https://github.com/srunaic"
                         target="_blank"

@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
-import { ChevronDown, Activity, Layers, ArrowUpRight, Zap, ExternalLink, Sparkles } from 'lucide-react';
-import { LUNA_APP_URL } from '../data/links';
+import { ChevronDown, Activity, Layers, ArrowUpRight, Zap, ExternalLink, Sparkles, Youtube } from 'lucide-react';
+import { LUNA_APP_URL, YOUTUBE_CHANNEL_URL } from '../data/links';
 
 export const Hero = () => {
     const handleScrollDown = () => {
@@ -154,6 +154,19 @@ export const Hero = () => {
                         >
                             <span>핵심 엔지니어링 도메인</span>
                         </motion.button>
+
+                        <motion.a
+                            href={YOUTUBE_CHANNEL_URL}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            whileHover={{ scale: 1.02 }}
+                            whileTap={{ scale: 0.98 }}
+                            className="px-7 py-4 bg-bg-card/80 hover:bg-bg-card text-text-primary rounded-xl font-semibold border border-bg-accent/80 hover:border-[#FF0000]/50 transition-all inline-flex items-center gap-2 text-sm md:text-base"
+                        >
+                            <Youtube size={19} className="text-[#FF0000]" />
+                            <span>유튜브 채널 보기</span>
+                            <ArrowUpRight size={16} className="text-brand-accent" />
+                        </motion.a>
                     </div>
                 </motion.div>
             </div>

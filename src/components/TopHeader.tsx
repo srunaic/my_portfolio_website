@@ -1,6 +1,6 @@
-import { Menu, X, ExternalLink } from 'lucide-react';
+import { Menu, X, ExternalLink, Youtube } from 'lucide-react';
 import type { NavItem } from '../App';
-import { LUNA_APP_URL } from '../data/links';
+import { LUNA_APP_URL, YOUTUBE_CHANNEL_URL } from '../data/links';
 
 export const TopHeader = ({
   items,
@@ -49,6 +49,16 @@ export const TopHeader = ({
       </div>
 
       <div className="flex items-center gap-2 flex-shrink-0">
+        <a
+          href={YOUTUBE_CHANNEL_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="p-2 rounded-md text-[#FF0000] hover:bg-bg-base transition-colors"
+          aria-label="유튜브 채널 우리집 메이드 3인방 방문하기"
+          title="YouTube · 우리집 메이드 3인방"
+        >
+          <Youtube size={20} />
+        </a>
         <a
           href={LUNA_APP_URL}
           target="_blank"
